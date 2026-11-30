@@ -113,8 +113,8 @@
   });
   if (/^\/merci\/?$/.test(location.pathname)) gtmEvent("envoi_formulaire", { emplacement: "merci" });
 
-  /* Formulaires FormSubmit : envoi classique, puis redirection vers /merci/ */
-  document.querySelectorAll('form[action*="formsubmit.co"]').forEach(function (form) {
+  /* Formulaires Netlify Forms : envoi classique, puis page /merci/ */
+  document.querySelectorAll('form[data-netlify]').forEach(function (form) {
     form.addEventListener("submit", function () {
       var b = form.querySelector('button[type="submit"]');
       if (b) { b.disabled = true; b.textContent = "Envoi en cours..."; }
