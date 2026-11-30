@@ -555,13 +555,11 @@
     <button type="button" class="devis-close" id="devis-close" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
     <span class="devis-badge" id="devis-service-label">Intervention</span>
     <h2 id="devis-title">Demander un devis</h2>
-    <form action="https://formsubmit.co/sos.renov10@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="Devis service - Teddy-ets">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://teddy-ets.com/merci/">
+    <form name="devis-service" action="/merci/" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="devis-service">
+      <input type="hidden" name="sujet" value="Devis service - Teddy-ets">
       <input type="hidden" name="service" id="devis-service-input" value="">
-      <p class="hp-field" aria-hidden="true"><label>Ne remplissez pas ce champ<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
+      <p class="hp-field" aria-hidden="true"><label>Ne remplissez pas ce champ<input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <div class="f-row cols-2">
         <div class="f-field"><label for="d-prenom">Prénom *</label><input type="text" id="d-prenom" name="prenom" required autocomplete="given-name"></div>
         <div class="f-field"><label for="d-nom">Nom *</label><input type="text" id="d-nom" name="nom" required autocomplete="family-name"></div>
@@ -590,6 +588,6 @@
   </div>
 </div>
 
-<script src="/assets/app.js?v=g4" defer></script>
+<script src="/assets/app.js?v=g5" defer></script>
 </body>
 </html>
