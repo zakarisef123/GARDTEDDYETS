@@ -115,6 +115,28 @@
   });
   if (/^\/merci\/?$/.test(location.pathname)) gtmEvent("envoi_formulaire", { emplacement: "merci" });
 
+  /* Identifiant de clic Google Ads (gclid / gbraid / wbraid) joint aux demandes, pour pouvoir
+     les importer ensuite dans Google Ads. Lu dans l'adresse de la page ; conservé d'une page à
+     l'autre (90 jours) uniquement si le visiteur a accepté les cookies publicitaires. */
+  var GCLID_KEY = "pue_gclid_v1";
+  function clickId() {
+    var m = location.search.match(/[?&](gclid|gbraid|wbraid)=([^&#]+)/);
+    if (m) {
+      var v = decodeURIComponent(m[2]);
+      var c = stored();
+      if (c && c.ads) { try { localStorage.setItem(GCLID_KEY, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+      return v;
+    }
+    try {
+      var g = JSON.parse(localStorage.getItem(GCLID_KEY));
+      if (g && g.v && Date.now() - g.t < 90 * 864e5) return g.v;
+    } catch (e) {}
+    var ck = document.cookie.match(/(?:^|; )_gcl_aw=GCL\.\d+\.([^;]+)/);
+    return ck ? decodeURIComponent(ck[1]) : "";
+  }
+  var cid = clickId();
+  if (cid) document.querySelectorAll('input[name="gclid"]').forEach(function (i) { i.value = cid; });
+
   /* Formulaires Netlify Forms : envoi classique, puis page /merci/ */
   document.querySelectorAll('form[data-netlify]').forEach(function (form) {
     form.addEventListener("submit", function () {
