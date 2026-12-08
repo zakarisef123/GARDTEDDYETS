@@ -88,7 +88,6 @@
       ad_personalization: c.ads ? "granted" : "denied",
       analytics_storage: c.analytics ? "granted" : "denied"
     });
-    if (c && (c.ads || c.analytics)) loadGTM(); /* GTM après la mise à jour du consentement */
   }
   function stored() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
   function save(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} apply(c); bar.classList.remove("open"); }
@@ -100,6 +99,9 @@
     var reopen = document.getElementById("consent-open");
     reopen && reopen.addEventListener("click", function (e) { e.preventDefault(); bar.classList.add("open"); });
   }
+  /* GTM chargé pour tous les visiteurs (Consent Mode v2 avancé) : tant que le visiteur n'a pas accepté,
+     le consentement reste "denied" (défini dans le <head>) et Google Ads n'envoie que des signaux sans cookie. */
+  loadGTM();
 
   /* Mesure Google Ads (via GTM) : clic sur un numéro et demande envoyée (page /merci/) */
   function gtmEvent(name, data) {
