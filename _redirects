@@ -1,7 +1,3 @@
-# Le site de dépannage (dossier depannage-paris/) est publié par son propre site Netlify :
-# il ne doit jamais être servi sous le domaine de Teddy. ! force la règle même si le fichier existe.
-/depannage-paris    /404.html  404!
-/depannage-paris/*  /404.html  404!
 /plombier-nimes/ /plombier/nimes/ 301
 /plombier-nimes /plombier/nimes/ 301
 /plombier-ales/ /plombier/ales/ 301
